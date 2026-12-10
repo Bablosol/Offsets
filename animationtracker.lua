@@ -75,25 +75,43 @@ local function GetPlayingAnimationTracks(Character)
     local AnimatorAddress = GetAnimatorAddress(Character)
     if not AnimatorAddress then return nil end
 
-    local sentinel = AnimatorAddress + KnownOffsets.ActiveAnimations
-    local node = memory_read("uintptr_t", sentinel)
+    local base = AnimatorAddress + KnownOffsets.ActiveAnimations
+    local tracks, count, seenTrack = {}, 0, {}
 
-    local tracks, count, visited = {}, 0, {}
-    while node and node ~= 0 and node ~= sentinel and not visited[node] and count < 50 do
-        visited[node] = true
-
-        local track = memory_read("uintptr_t", node + KnownOffsets.NodeNext)
-        if track and track ~= 0 then
-            count = count + 1
-            tracks[count] = track
+    local function walk(first, stopAt)
+        local node, guard, visited = first, 0, {}
+        while node and node ~= 0 and node ~= stopAt and not visited[node] and guard < 64 do
+            visited[node] = true
+            guard = guard + 1
+            local track = memory_read("uintptr_t", node + KnownOffsets.NodeNext)
+            if track and track ~= 0 and not seenTrack[track] then
+                seenTrack[track] = true
+                count = count + 1
+                tracks[count] = track
+            end
+            node = memory_read("uintptr_t", node)
         end
+    end
 
-        node = memory_read("uintptr_t", node)
+    -- Layout A: sentinel embedded in the Animator
+    walk(memory_read("uintptr_t", base), base)
+
+    -- Layout B: Animator holds a pointer to the list head
+    local head = memory_read("uintptr_t", base)
+    if head and head ~= 0 then
+        walk(memory_read("uintptr_t", head), head)
     end
 
     return tracks
 end
-
+local function NormalizeAnimationId(s)
+    if type(s) ~= "string" then return nil end
+    local direct = s:match("rbxassetid://%d+")
+    if direct then return direct end
+    local num = s:match("[?&]id=(%d+)")
+    if num then return "rbxassetid://" .. num end
+    return nil
+end
 local function GetTimePosition(AnimationTrackAddress)
     if not AnimationTrackAddress or AnimationTrackAddress == 0 then return nil end
     return memory_read("float", AnimationTrackAddress + KnownOffsets.TimePosition)
@@ -108,12 +126,8 @@ local function ExtractAnimationTrackInfo(AnimationTrackAddress)
     local AnimationIdPointer = memory_read("uintptr_t", Animation + KnownOffsets.AnimationId)
     if not AnimationIdPointer or AnimationIdPointer == 0 then return nil end
 
-    local AnimationId = memory_read("string", AnimationIdPointer)
-    -- reject junk nodes: a real track always has an asset id string
-    if type(AnimationId) ~= "string" or not AnimationId:find("^rbxassetid://") then
-        return nil
-    end
-
+local AnimationId = NormalizeAnimationId(memory_read("string", AnimationIdPointer))
+if not AnimationId then return nil end
     local NamePtr = memory_read("uintptr_t", AnimationTrackAddress + KnownOffsets.Name)
     local Name = (NamePtr and NamePtr ~= 0) and memory_read("string", NamePtr) or nil
 
