@@ -1,618 +1,546 @@
-#pragma once
-#include <cstdint>
-
-inline constexpr const char* kRobloxVersion = "version-a6be0dc9d0dd480e";
-
-struct TaskScheduler {
-    inline static constexpr uintptr_t Pointer = 0x8F17A58;
-    inline static constexpr uintptr_t JobStart = 0xC8;
-    inline static constexpr uintptr_t JobEnd = 0xD0;
-    inline static constexpr uintptr_t JobName = 0x18;
-    inline static constexpr uintptr_t MaxFPS = 0x1000;
-};
-
-struct VisualEngine {
-    inline static constexpr uintptr_t Pointer = 0x8A07518;
-    inline static constexpr uintptr_t Dimensions = 0xB10;
-    inline static constexpr uintptr_t ViewMatrix = 0x1B0;
-    inline static constexpr uintptr_t RenderView = 0xC50;
-    inline static constexpr uintptr_t FakeDataModel = 0xAF0;
-};
-
-struct FakeDataModel {
-    inline static constexpr uintptr_t Pointer = 0x8F64F10;
-    inline static constexpr uintptr_t RealDataModel = 0x1F8;
-};
-
-struct RenderView {
-    inline static constexpr uintptr_t LightingValid = 0x0;
-    inline static constexpr uintptr_t SkyValid = 0x0;
-    inline static constexpr uintptr_t VisualEngine = 0x0;
-    inline static constexpr uintptr_t DeviceD3D11 = 0x0;
-};
-
-struct ScriptContext {
-    inline static constexpr uintptr_t RequireBypass = 0x0;
-};
-
-struct ModuleScript {
-    inline static constexpr uintptr_t IsCoreScript = 0x0;
-    inline static constexpr uintptr_t GUID = 0xB8;
-    inline static constexpr uintptr_t Hash = 0x0;
-    inline static constexpr uintptr_t ByteCode = 0x0;
-};
-
-struct MouseService {
-    inline static constexpr uintptr_t SensitivityPointer = 0x0;
-    inline static constexpr uintptr_t InputObject = 0xE8;
-    inline static constexpr uintptr_t InputObject2 = 0xF8;
-    inline static constexpr uintptr_t MousePosition = 0xBC;
-};
-
-struct PlayerConfigurer {
-    inline static constexpr uintptr_t Pointer = 0x0;
-};
-
-struct Instance {
-    inline static constexpr uintptr_t This = 0x8;
-    inline static constexpr uintptr_t NameContainer = 0x68;
-    inline static constexpr uintptr_t Name = 0x0;
-    inline static constexpr uintptr_t ChildrenStart = 0x70;
-    inline static constexpr uintptr_t ChildrenEnd = 0x8;
-    inline static constexpr uintptr_t Parent = 0x60;
-    inline static constexpr uintptr_t ClassDescriptor = 0x18;
-    inline static constexpr uintptr_t ClassName = 0x8;
-    inline static constexpr uintptr_t ClassBase = 0x1B8;
-};
-
-struct Misc {
-    inline static constexpr uintptr_t StringLength = 0x10;
-    inline static constexpr uintptr_t Adornee = 0xD8;
-    inline static constexpr uintptr_t Value = 0xA0;
-    inline static constexpr uintptr_t AnimationId = 0xA8;
-};
-
-struct HandleAdornment {
-    inline static constexpr uintptr_t CFrame = 0x100;
-};
-
-struct DataModel {
-    inline static constexpr uintptr_t PlaceId = 0x0;
-    inline static constexpr uintptr_t GameId = 0x0;
-    inline static constexpr uintptr_t CreatorId = 0x0;
-    inline static constexpr uintptr_t GameLoaded = 0x5B8;
-    inline static constexpr uintptr_t JobId = 0x108;
-    inline static constexpr uintptr_t Workspace = 0x168;
-    inline static constexpr uintptr_t ScriptContext = 0x440;
-    inline static constexpr uintptr_t PlaceVersion = 0x1BC;
-    inline static constexpr uintptr_t ServerIP = 0x5A0;
-    inline static constexpr uintptr_t ToRenderView1 = 0x1D8;
-    inline static constexpr uintptr_t ToRenderView2 = 0x8;
-    inline static constexpr uintptr_t ToRenderView3 = 0x28;
-    inline static constexpr uintptr_t PrimitiveCount = 0x1A5;
-};
-
-struct RunService {
-    inline static constexpr uintptr_t HeartbeatTask = 0x1F8;
-    inline static constexpr uintptr_t HeartbeatFPS = 0xDC;
-};
-
-struct RenderJob {
-    inline static constexpr uintptr_t RenderView = 0x1E0;
-    inline static constexpr uintptr_t FakeDataModel = 0x38;
-    inline static constexpr uintptr_t RealDataModel = 0x1F0;
-};
-
-struct Workspace {
-    inline static constexpr uintptr_t World = 0x408;
-    inline static constexpr uintptr_t ReadOnlyGravity = 0x9F8;
-    inline static constexpr uintptr_t DistributedGameTime = 0x4C8;
-    inline static constexpr uintptr_t CurrentCamera = 0x4A8;
-};
-
-struct World {
-    inline static constexpr uintptr_t Gravity = 0x210;
-    inline static constexpr uintptr_t worldStepsPerSec = 0x870;
-    inline static constexpr uintptr_t FallenPartsDestroyHeight = 0x204;
-    inline static constexpr uintptr_t AirProperties = 0x228;
-    inline static constexpr uintptr_t Primitives = 0x298;
-};
-
-struct AirProperties {
-    inline static constexpr uintptr_t AirDensity = 0x18;
-    inline static constexpr uintptr_t GlobalWind = 0x3C;
-};
-
-struct Terrain {
-    inline static constexpr uintptr_t GrassLength = 0x1D8;
-    inline static constexpr uintptr_t WaterReflectance = 0x1E0;
-    inline static constexpr uintptr_t WaterTransparency = 0x1E4;
-    inline static constexpr uintptr_t WaterWaveSize = 0x1E8;
-    inline static constexpr uintptr_t WaterWaveSpeed = 0x1EC;
-    inline static constexpr uintptr_t WaterColor = 0x1C8;
-    inline static constexpr uintptr_t MaterialColors = 0x4A8;
-};
-
-struct MaterialColors {
-    inline static constexpr uintptr_t Asphalt = 0x30;
-    inline static constexpr uintptr_t Basalt = 0x27;
-    inline static constexpr uintptr_t Brick = 0xF;
-    inline static constexpr uintptr_t Cobblestone = 0x33;
-    inline static constexpr uintptr_t Concrete = 0xC;
-    inline static constexpr uintptr_t CrackedLava = 0x2D;
-    inline static constexpr uintptr_t Glacier = 0x1B;
-    inline static constexpr uintptr_t Grass = 0x6;
-    inline static constexpr uintptr_t Ground = 0x2A;
-    inline static constexpr uintptr_t Ice = 0x36;
-    inline static constexpr uintptr_t LeafyGrass = 0x39;
-    inline static constexpr uintptr_t Limestone = 0x3F;
-    inline static constexpr uintptr_t Mud = 0x24;
-    inline static constexpr uintptr_t Pavement = 0x42;
-    inline static constexpr uintptr_t Rock = 0x18;
-    inline static constexpr uintptr_t Salt = 0x3C;
-    inline static constexpr uintptr_t Sand = 0x12;
-    inline static constexpr uintptr_t Sandstone = 0x21;
-    inline static constexpr uintptr_t Slate = 0x9;
-    inline static constexpr uintptr_t Snow = 0x1E;
-    inline static constexpr uintptr_t WoodPlanks = 0x15;
-};
-
-struct Sound {
-    inline static constexpr uintptr_t SoundId = 0xB0;
-    inline static constexpr uintptr_t RollOffMaxDistance = 0x100;
-    inline static constexpr uintptr_t RollOffMinDistance = 0x104;
-    inline static constexpr uintptr_t PlaybackSpeed = 0xFC;
-    inline static constexpr uintptr_t Volume = 0x110;
-    inline static constexpr uintptr_t SoundGroup = 0xD0;
-    inline static constexpr uintptr_t IsPlaying = 0x118;
-    inline static constexpr uintptr_t Looped = 0x115;
-};
-
-struct SpawnLocation {
-    inline static constexpr uintptr_t AllowTeamChangeOnTouch = 0x3D;
-    inline static constexpr uintptr_t Enabled = 0x1D9;
-    inline static constexpr uintptr_t Neutral = 0x1DA;
-    inline static constexpr uintptr_t ForcefieldDuration = 0x1D0;
-    inline static constexpr uintptr_t TeamColor = 0x1D4;
-};
-
-struct SurfaceAppearance {
-    inline static constexpr uintptr_t AlphaMode = 0x1D8;
-    inline static constexpr uintptr_t Color = 0x1C0;
-    inline static constexpr uintptr_t ColorMap = 0xB0;
-    inline static constexpr uintptr_t EmissiveMaskContent = 0xE0;
-    inline static constexpr uintptr_t EmissiveStrength = 0x1DC;
-    inline static constexpr uintptr_t EmissiveTint = 0x1CC;
-    inline static constexpr uintptr_t MetalnessMap = 0x110;
-    inline static constexpr uintptr_t NormalMap = 0x140;
-    inline static constexpr uintptr_t RoughnessMap = 0x170;
-};
-
-struct ParticleEmitter {
-    inline static constexpr uintptr_t Brightness = 0x544;
-    inline static constexpr uintptr_t LightEmission = 0x560;
-    inline static constexpr uintptr_t LightInfluence = 0x564;
-    inline static constexpr uintptr_t Texture = 0x498;
-    inline static constexpr uintptr_t ZOffset = 0x58C;
-    inline static constexpr uintptr_t Lifetime = 0x50C;
-    inline static constexpr uintptr_t Rate = 0x570;
-    inline static constexpr uintptr_t Rotation = 0x51C;
-    inline static constexpr uintptr_t RotSpeed = 0x514;
-    inline static constexpr uintptr_t Speed = 0x524;
-    inline static constexpr uintptr_t SpreadAngle = 0x52C;
-    inline static constexpr uintptr_t Acceleration = 0x4E8;
-    inline static constexpr uintptr_t Drag = 0x548;
-    inline static constexpr uintptr_t TimeScale = 0x584;
-    inline static constexpr uintptr_t VelocityInheritance = 0x588;
-};
-
-struct Beam {
-    inline static constexpr uintptr_t Brightness = 0x168;
-    inline static constexpr uintptr_t LightEmission = 0x174;
-    inline static constexpr uintptr_t LightInfluence = 0x178;
-    inline static constexpr uintptr_t Texture = 0x128;
-    inline static constexpr uintptr_t TextureLength = 0x184;
-    inline static constexpr uintptr_t TextureSpeed = 0x18C;
-    inline static constexpr uintptr_t ZOffset = 0x198;
-    inline static constexpr uintptr_t Attachment0 = 0x148;
-    inline static constexpr uintptr_t Attachment1 = 0x158;
-    inline static constexpr uintptr_t CurveSize0 = 0x16C;
-    inline static constexpr uintptr_t CurveSize1 = 0x170;
-    inline static constexpr uintptr_t Width0 = 0x190;
-    inline static constexpr uintptr_t Width1 = 0x194;
-};
-
-struct Player {
-    inline static constexpr uintptr_t LocalPlayer = 0x118;
-    inline static constexpr uintptr_t UserId = 0xB8;
-    inline static constexpr uintptr_t DisplayName = 0x120;
-    inline static constexpr uintptr_t HealthDisplayDistance = 0x3C0;
-    inline static constexpr uintptr_t NameDisplayDistance = 0x3D0;
-    inline static constexpr uintptr_t ModelInstance = 0x2C0;
-    inline static constexpr uintptr_t Team = 0x300;
-    inline static constexpr uintptr_t TeamColor = 0x3D8;
-    inline static constexpr uintptr_t LocaleId = 0x0;
-    inline static constexpr uintptr_t AccountAge = 0x384;
-    inline static constexpr uintptr_t MinZoomDistance = 0x394;
-    inline static constexpr uintptr_t MaxZoomDistance = 0x390;
-    inline static constexpr uintptr_t CameraMode = 0x398;
-    inline static constexpr uintptr_t Mouse = 0x1330;
-};
-
-struct Team {
-    inline static constexpr uintptr_t BrickColor = 0xA0;
-};
-
-struct Humanoid {
-    inline static constexpr uintptr_t Health = 0x184;
-    inline static constexpr uintptr_t MaxHealth = 0x1A0;
-    inline static constexpr uintptr_t Walkspeed = 0x1C8;
-    inline static constexpr uintptr_t WalkspeedCheck = 0x39C;
-    inline static constexpr uintptr_t JumpPower = 0x19C;
-    inline static constexpr uintptr_t JumpHeight = 0x198;
-    inline static constexpr uintptr_t HipHeight = 0x0;
-    inline static constexpr uintptr_t MaxSlopeAngle = 0x1A4;
-    inline static constexpr uintptr_t SeatPart = 0xF0;
-    inline static constexpr uintptr_t HumanoidRootPart = 0x460;
-    inline static constexpr uintptr_t CameraOffset = 0x110;
-    inline static constexpr uintptr_t HealthDisplayDistance = 0x17C;
-    inline static constexpr uintptr_t NameDisplayDistance = 0x1A8;
-    inline static constexpr uintptr_t DisplayDistanceType = 0x174;
-    inline static constexpr uintptr_t HealthDisplayType = 0x180;
-    inline static constexpr uintptr_t NameOcclusion = 0x1AC;
-    inline static constexpr uintptr_t DisplayName = 0xA0;
-    inline static constexpr uintptr_t MoveDirection = 0x134;
-    inline static constexpr uintptr_t RigType = 0x1B8;
-    inline static constexpr uintptr_t Jump = 0x1D4;
-    inline static constexpr uintptr_t Sit = 0x1D6;
-    inline static constexpr uintptr_t PlatformStand = 0x1D5;
-    inline static constexpr uintptr_t UseJumpPower = 0x1D9;
-    inline static constexpr uintptr_t AutomaticScalingEnabled = 0x1CE;
-    inline static constexpr uintptr_t BreakJointsOnDeath = 0x1D0;
-    inline static constexpr uintptr_t EvaluateStateMachine = 0x1D1;
-    inline static constexpr uintptr_t RequiresNeck = 0x1D6;
-    inline static constexpr uintptr_t AutoJumpEnabled = 0x1CC;
-    inline static constexpr uintptr_t AutoRotate = 0x1CD;
-    inline static constexpr uintptr_t IsWalking = 0xA3E;
-    inline static constexpr uintptr_t MoveToPoint = 0x158;
-    inline static constexpr uintptr_t MoveToPart = 0x100;
-    inline static constexpr uintptr_t WalkTimer = 0x0;
-    inline static constexpr uintptr_t HumanoidState = 0x8A8;
-    inline static constexpr uintptr_t HumanoidStateID = 0x20;
-    inline static constexpr uintptr_t FloorMaterial = 0x178;
-    inline static constexpr uintptr_t TargetPoint = 0x140;
-    inline static constexpr uintptr_t PlatformStatePointer = 0x9387705E;
-};
-
-struct Seat {
-    inline static constexpr uintptr_t Occupant = 0x200;
-};
-
-struct VehicleSeat {
-    inline static constexpr uintptr_t MaxSpeed = 0x210;
-    inline static constexpr uintptr_t SteerFloat = 0x214;
-    inline static constexpr uintptr_t ThrottleFloat = 0x218;
-    inline static constexpr uintptr_t Torque = 0x21C;
-    inline static constexpr uintptr_t TurnSpeed = 0x220;
-};
-
-struct StatsItem {
-    inline static constexpr uintptr_t Value = 0x98;
-};
-
-struct Tool {
-    inline static constexpr uintptr_t Tooltip = 0x458;
-    inline static constexpr uintptr_t TextureId = 0x350;
-    inline static constexpr uintptr_t Grip = 0x49C;
-    inline static constexpr uintptr_t Enabled = 0x4A9;
-    inline static constexpr uintptr_t CanBeDropped = 0x4A8;
-    inline static constexpr uintptr_t ManualActivationOnly = 0x4AA;
-    inline static constexpr uintptr_t RequiresHandle = 0x95;
-};
-
-struct Clothing {
-    inline static constexpr uintptr_t Template = 0xE8;
-    inline static constexpr uintptr_t Color3 = 0x108;
-};
-
-struct CharacterMesh {
-    inline static constexpr uintptr_t BaseTextureId = 0xB0;
-    inline static constexpr uintptr_t OverlayTextureId = 0x110;
-    inline static constexpr uintptr_t MeshId = 0xE0;
-    inline static constexpr uintptr_t BodyPart = 0x130;
-};
-
-struct Camera {
-    inline static constexpr uintptr_t Position = 0x0;
-    inline static constexpr uintptr_t Rotation = 0x0;
-    inline static constexpr uintptr_t CameraSubject = 0xB0;
-    inline static constexpr uintptr_t FieldOfView = 0x128;
-    inline static constexpr uintptr_t ImagePlaneDepth = 0x2D4;
-    inline static constexpr uintptr_t CameraType = 0x120;
-    inline static constexpr uintptr_t Viewport = 0x284;
-    inline static constexpr uintptr_t ViewportSize = 0x2C4;
-};
-
-struct BasePart {
-    inline static constexpr uintptr_t Primitive = 0x178;
-    inline static constexpr uintptr_t Transparency = 0x118;
-    inline static constexpr uintptr_t Color3 = 0x11C;
-    inline static constexpr uintptr_t Shape = 0x1C0;
-    inline static constexpr uintptr_t Massless = 0x122;
-    inline static constexpr uintptr_t CastShadow = 0x120;
-    inline static constexpr uintptr_t Locked = 0x121;
-    inline static constexpr uintptr_t Reflectance = 0xF4;
-};
-
-struct Primitive {
-    inline static constexpr uintptr_t Position = 0xD4;
-    inline static constexpr uintptr_t Validate = 0x6;
-    inline static constexpr uintptr_t Owner = 0x220;
-    inline static constexpr uintptr_t Size = 0x1C4;
-    inline static constexpr uintptr_t Rotation = 0xB0;
-    inline static constexpr uintptr_t Flags = 0x1BE;
-    inline static constexpr uintptr_t Material = 0x256;
-    inline static constexpr uintptr_t AssemblyLinearVelocity = 0xE0;
-    inline static constexpr uintptr_t AssemblyAngularVelocity = 0xEC;
-};
-
-struct PrimitiveFlags {
-    inline static constexpr uintptr_t Anchored = 0x2;
-    inline static constexpr uintptr_t CanCollide = 0x8;
-    inline static constexpr uintptr_t CanTouch = 0x10;
-    inline static constexpr uintptr_t CanQuery = 0x20;
-};
-
-struct MeshPart {
-    inline static constexpr uintptr_t MeshId = 0x310;
-    inline static constexpr uintptr_t Texture = 0x340;
-    inline static constexpr uintptr_t MeshSize = 0x208;
-};
-
-struct Model {
-    inline static constexpr uintptr_t PrimaryPart = 0x248;
-    inline static constexpr uintptr_t Scale = 0x134;
-};
-
-struct SpecialMesh {
-    inline static constexpr uintptr_t Scale = 0xAC;
-    inline static constexpr uintptr_t MeshId = 0xE0;
-};
-
-struct Attachment {
-    inline static constexpr uintptr_t Position = 0xAC;
-};
-
-struct JointInstance {
-    inline static constexpr uintptr_t Part0 = 0x100;
-    inline static constexpr uintptr_t Part1 = 0x110;
-};
-
-struct WeldConstraint {
-    inline static constexpr uintptr_t Part0 = 0xA0;
-    inline static constexpr uintptr_t Part1 = 0xB0;
-};
-
-struct UnionOperation {
-    inline static constexpr uintptr_t AssetId = 0x310;
-};
-
-struct PlayerMouse {
-    inline static constexpr uintptr_t Workspace = 0x138;
-    inline static constexpr uintptr_t Icon = 0xB0;
-};
-
-struct GuiObject {
-    inline static constexpr uintptr_t ScreenGui_Enabled = 0x0;
-    inline static constexpr uintptr_t Position = 0x2A8;
-    inline static constexpr uintptr_t Size = 0x2C8;
-    inline static constexpr uintptr_t Visible = 0x72D;
-    inline static constexpr uintptr_t Image = 0x670;
-    inline static constexpr uintptr_t Text = 0xA30;
-    inline static constexpr uintptr_t RichText = 0x7C8;
-    inline static constexpr uintptr_t BackgroundColor3 = 0x2D8;
-    inline static constexpr uintptr_t BorderColor3 = 0x2E4;
-    inline static constexpr uintptr_t TextColor3 = 0xAE0;
-    inline static constexpr uintptr_t LayoutOrder = 0x314;
-    inline static constexpr uintptr_t ZIndex = 0x33C;
-    inline static constexpr uintptr_t BackgroundTransparency = 0x2E4;
-    inline static constexpr uintptr_t Rotation = 0xD0;
-};
-
-struct GuiBase2D {
-    inline static constexpr uintptr_t AbsoluteSize = 0x0;
-    inline static constexpr uintptr_t AbsolutePosition = 0xF4;
-    inline static constexpr uintptr_t AbsoluteRotation = 0xD0;
-};
-
-struct UserInputService {
-    inline static constexpr uintptr_t WindowInputState = 0x288;
-};
-
-struct WindowInputState {
-    inline static constexpr uintptr_t CurrentTextBox = 0x48;
-    inline static constexpr uintptr_t CapsLock = 0x40;
-};
-
-struct Textures {
-    inline static constexpr uintptr_t Decal_Texture = 0x1C8;
-    inline static constexpr uintptr_t Texture_Texture = 0x1C8;
-};
-
-struct Lighting {
-    inline static constexpr uintptr_t ClockTime = 0xB0;
-    inline static constexpr uintptr_t Brightness = 0x100;
-    inline static constexpr uintptr_t EnvironmentDiffuseScale = 0x104;
-    inline static constexpr uintptr_t EnvironmentSpecularScale = 0x108;
-    inline static constexpr uintptr_t FogStart = 0x118;
-    inline static constexpr uintptr_t FogEnd = 0x114;
-    inline static constexpr uintptr_t FogColor = 0xDC;
-    inline static constexpr uintptr_t Ambient = 0xB8;
-    inline static constexpr uintptr_t OutdoorAmbient = 0xE8;
-    inline static constexpr uintptr_t ColorShift_Bottom = 0xC4;
-    inline static constexpr uintptr_t ColorShift_Top = 0xD0;
-    inline static constexpr uintptr_t ExposureCompensation = 0x10C;
-    inline static constexpr uintptr_t GeographicLatitude = 0x11C;
-    inline static constexpr uintptr_t LightColor = 0x14C;
-    inline static constexpr uintptr_t GradientTop = 0x140;
-    inline static constexpr uintptr_t LightDirection = 0x158;
-    inline static constexpr uintptr_t GradientBottom = 0x180;
-    inline static constexpr uintptr_t GlobalShadows = 0x132;
-    inline static constexpr uintptr_t MoonPosition = 0x174;
-    inline static constexpr uintptr_t SunPosition = 0x168;
-    inline static constexpr uintptr_t Source = 0x164;
-    inline static constexpr uintptr_t Sky = 0x1B8;
-};
-
-struct Sky {
-    inline static constexpr uintptr_t SkyboxBk = 0xE0;
-    inline static constexpr uintptr_t SkyboxDn = 0x110;
-    inline static constexpr uintptr_t SkyboxFt = 0x140;
-    inline static constexpr uintptr_t SkyboxLf = 0x170;
-    inline static constexpr uintptr_t SkyboxRt = 0x1A0;
-    inline static constexpr uintptr_t SkyboxUp = 0x1D0;
-    inline static constexpr uintptr_t SunAngularSize = 0x224;
-    inline static constexpr uintptr_t MoonAngularSize = 0x22C;
-    inline static constexpr uintptr_t SunTextureId = 0x200;
-    inline static constexpr uintptr_t MoonTextureId = 0xB0;
-    inline static constexpr uintptr_t SkyboxOrientation = 0x220;
-    inline static constexpr uintptr_t StarCount = 0x230;
-};
-
-struct Atmosphere {
-    inline static constexpr uintptr_t Density = 0xB8;
-    inline static constexpr uintptr_t Offset = 0xC4;
-    inline static constexpr uintptr_t Color = 0xA0;
-    inline static constexpr uintptr_t Decay = 0xAC;
-    inline static constexpr uintptr_t Glare = 0xBC;
-    inline static constexpr uintptr_t Haze = 0xC0;
-};
-
-struct BloomEffect {
-    inline static constexpr uintptr_t Intensity = 0xA0;
-    inline static constexpr uintptr_t Size = 0xA4;
-    inline static constexpr uintptr_t Threshold = 0xA8;
-    inline static constexpr uintptr_t Enabled = 0x98;
-};
-
-struct DepthOfFieldEffect {
-    inline static constexpr uintptr_t FocusDistance = 0xA4;
-    inline static constexpr uintptr_t FarIntensity = 0xA0;
-    inline static constexpr uintptr_t NearIntensity = 0xAC;
-    inline static constexpr uintptr_t InFocusRadius = 0xA8;
-    inline static constexpr uintptr_t Enabled = 0x98;
-};
-
-struct SunRaysEffect {
-    inline static constexpr uintptr_t Intensity = 0xA0;
-    inline static constexpr uintptr_t Spread = 0xA4;
-    inline static constexpr uintptr_t Enabled = 0x98;
-};
-
-struct ColorCorrectionEffect {
-    inline static constexpr uintptr_t Brightness = 0xDC;
-    inline static constexpr uintptr_t Contrast = 0xE4;
-    inline static constexpr uintptr_t TintColor = 0xD0;
-    inline static constexpr uintptr_t Enabled = 0x98;
-};
-
-struct ColorGradingEffect {
-    inline static constexpr uintptr_t TonemapperPreset = 0xA0;
-    inline static constexpr uintptr_t Enabled = 0x98;
-};
-
-struct BlurEffect {
-    inline static constexpr uintptr_t Size = 0xA0;
-    inline static constexpr uintptr_t Enabled = 0x98;
-};
-
-struct ProximityPrompt {
-    inline static constexpr uintptr_t ActionText = 0x98;
-    inline static constexpr uintptr_t ObjectText = 0xB8;
-    inline static constexpr uintptr_t HoldDuration = 0x108;
-    inline static constexpr uintptr_t MaxActivationDistance = 0x110;
-    inline static constexpr uintptr_t KeyCode = 0x10C;
-    inline static constexpr uintptr_t GamepadKeyCode = 0x104;
-    inline static constexpr uintptr_t Enabled = 0x11E;
-    inline static constexpr uintptr_t RequiresLineOfSight = 0x11F;
-};
-
-struct ClickDetector {
-    inline static constexpr uintptr_t MaxActivationDistance = 0xD0;
-    inline static constexpr uintptr_t MouseIcon = 0xB0;
-};
-
-struct DragDetector {
-    inline static constexpr uintptr_t ReferenceInstance = 0x1B8;
-    inline static constexpr uintptr_t MaxActivationDistance = 0xD0;
-    inline static constexpr uintptr_t MaxDragAngle = 0x270;
-    inline static constexpr uintptr_t MaxDragTranslation = 0x234;
-    inline static constexpr uintptr_t MinDragAngle = 0x27C;
-    inline static constexpr uintptr_t MinDragTranslation = 0x240;
-    inline static constexpr uintptr_t ActivatedCursorIcon = 0x188;
-    inline static constexpr uintptr_t CursorIcon = 0xB0;
-    inline static constexpr uintptr_t MaxForce = 0x274;
-    inline static constexpr uintptr_t MaxTorque = 0x278;
-    inline static constexpr uintptr_t Responsiveness = 0x288;
-};
-
-struct AnimationTrack {
-    inline static constexpr uintptr_t Animation = 0xA0;
-    inline static constexpr uintptr_t Animator = 0xF8;
-    inline static constexpr uintptr_t Speed = 0xBC;
-    inline static constexpr uintptr_t TimePosition = 0xC0;
-    inline static constexpr uintptr_t Looped = 0xCD;
-    inline static constexpr uintptr_t IsPlaying = 0xA48;
-};
-
-struct Animator {
-    inline static constexpr uintptr_t ActiveAnimations = 0x920;
-};
-
-struct LocalScript {
-    inline static constexpr uintptr_t GUID = 0xB8;
-    inline static constexpr uintptr_t Hash = 0x188;
-    inline static constexpr uintptr_t ByteCode = 0x0;
-};
-
-struct ByteCode {
-    inline static constexpr uintptr_t Size = 0x28;
-    inline static constexpr uintptr_t Pointer = 0x18;
-};
-
-struct Script {
-    inline static constexpr uintptr_t GUID = 0xB8;
-    inline static constexpr uintptr_t Hash = 0x188;
-    inline static constexpr uintptr_t ByteCode = 0x0;
-};
-
-struct MeshContentProvider {
-    inline static constexpr uintptr_t LRUHolder = 0xC0;
-};
-
-struct LRUHolder {
-    inline static constexpr uintptr_t MemEnforcedLRUCache = 0x20;
-};
-
-struct MemEnforcedLRUCache {
-    inline static constexpr uintptr_t Head = 0x8;
-};
-
-struct LRUNode {
-    inline static constexpr uintptr_t Next = 0x0;
-    inline static constexpr uintptr_t AssetID = 0x10;
-    inline static constexpr uintptr_t CachedItem = 0x38;
-};
-
-struct CachedItem {
-    inline static constexpr uintptr_t FileMeshData = 0x28;
-};
-
-struct FileMeshData {
-    inline static constexpr uintptr_t AABBMin = 0x180;
-    inline static constexpr uintptr_t AABBMax = 0x18C;
-    inline static constexpr uintptr_t Vertices = 0x0;
-    inline static constexpr uintptr_t VerticesEnd = 0x8;
-    inline static constexpr uintptr_t Faces = 0x30;
-    inline static constexpr uintptr_t FacesEnd = 0x38;
-};
+{
+  "Version": "version-a6be0dc9d0dd480e",
+  "Offsets": {
+    "TaskScheduler": {
+      "Pointer": 150043224,
+      "JobStart": 200,
+      "JobEnd": 208,
+      "JobName": 24,
+      "MaxFPS": 4096
+    },
+    "VisualEngine": {
+      "Pointer": 144733464,
+      "Dimensions": 2832,
+      "ViewMatrix": 432,
+      "RenderView": 3152,
+      "FakeDataModel": 2800
+    },
+    "FakeDataModel": {
+      "Pointer": 150359824,
+      "RealDataModel": 504
+    },
+    "RenderView": {
+      "LightingValid": 0,
+      "SkyValid": 0,
+      "VisualEngine": 0,
+      "DeviceD3D11": 0
+    },
+    "ScriptContext": {
+      "RequireBypass": 0
+    },
+    "ModuleScript": {
+      "IsCoreScript": 0,
+      "GUID": 184,
+      "Hash": 0,
+      "ByteCode": 0
+    },
+    "MouseService": {
+      "SensitivityPointer": 0,
+      "InputObject": 232,
+      "InputObject2": 248,
+      "MousePosition": 188
+    },
+    "PlayerConfigurer": {
+      "Pointer": 0
+    },
+    "Instance": {
+      "This": 8,
+      "NameContainer": 104,
+      "Name": 0,
+      "ChildrenStart": 112,
+      "ChildrenEnd": 8,
+      "Parent": 96,
+      "ClassDescriptor": 24,
+      "ClassName": 8,
+      "ClassBase": 440
+    },
+    "Misc": {
+      "StringLength": 16,
+      "Adornee": 216,
+      "Value": 160,
+      "AnimationId": 168
+    },
+    "HandleAdornment": {
+      "CFrame": 256
+    },
+    "DataModel": {
+      "PlaceId": 0,
+      "GameId": 0,
+      "CreatorId": 0,
+      "GameLoaded": 1464,
+      "JobId": 264,
+      "Workspace": 360,
+      "ScriptContext": 1088,
+      "PlaceVersion": 444,
+      "ServerIP": 1440,
+      "ToRenderView1": 472,
+      "ToRenderView2": 8,
+      "ToRenderView3": 40,
+      "PrimitiveCount": 421
+    },
+    "RunService": {
+      "HeartbeatTask": 504,
+      "HeartbeatFPS": 220
+    },
+    "RenderJob": {
+      "RenderView": 480,
+      "FakeDataModel": 56,
+      "RealDataModel": 496
+    },
+    "Workspace": {
+      "World": 1032,
+      "ReadOnlyGravity": 2552,
+      "DistributedGameTime": 1224,
+      "CurrentCamera": 1192
+    },
+    "World": {
+      "Gravity": 528,
+      "worldStepsPerSec": 2160,
+      "FallenPartsDestroyHeight": 516,
+      "AirProperties": 552,
+      "Primitives": 664
+    },
+    "AirProperties": {
+      "AirDensity": 24,
+      "GlobalWind": 60
+    },
+    "Terrain": {
+      "GrassLength": 472,
+      "WaterReflectance": 480,
+      "WaterTransparency": 484,
+      "WaterWaveSize": 488,
+      "WaterWaveSpeed": 492,
+      "WaterColor": 456,
+      "MaterialColors": 1192
+    },
+    "MaterialColors": {
+      "Asphalt": 48,
+      "Basalt": 39,
+      "Brick": 15,
+      "Cobblestone": 51,
+      "Concrete": 12,
+      "CrackedLava": 45,
+      "Glacier": 27,
+      "Grass": 6,
+      "Ground": 42,
+      "Ice": 54,
+      "LeafyGrass": 57,
+      "Limestone": 63,
+      "Mud": 36,
+      "Pavement": 66,
+      "Rock": 24,
+      "Salt": 60,
+      "Sand": 18,
+      "Sandstone": 33,
+      "Slate": 9,
+      "Snow": 30,
+      "WoodPlanks": 21
+    },
+    "Sound": {
+      "SoundId": 176,
+      "RollOffMaxDistance": 256,
+      "RollOffMinDistance": 260,
+      "PlaybackSpeed": 252,
+      "Volume": 272,
+      "SoundGroup": 208,
+      "IsPlaying": 280,
+      "Looped": 277
+    },
+    "SpawnLocation": {
+      "AllowTeamChangeOnTouch": 61,
+      "Enabled": 473,
+      "Neutral": 474,
+      "ForcefieldDuration": 464,
+      "TeamColor": 468
+    },
+    "SurfaceAppearance": {
+      "AlphaMode": 472,
+      "Color": 448,
+      "ColorMap": 176,
+      "EmissiveMaskContent": 224,
+      "EmissiveStrength": 476,
+      "EmissiveTint": 460,
+      "MetalnessMap": 272,
+      "NormalMap": 320,
+      "RoughnessMap": 368
+    },
+    "ParticleEmitter": {
+      "Brightness": 1348,
+      "LightEmission": 1376,
+      "LightInfluence": 1380,
+      "Texture": 1176,
+      "ZOffset": 1420,
+      "Lifetime": 1292,
+      "Rate": 1392,
+      "Rotation": 1308,
+      "RotSpeed": 1300,
+      "Speed": 1316,
+      "SpreadAngle": 1324,
+      "Acceleration": 1256,
+      "Drag": 1352,
+      "TimeScale": 1412,
+      "VelocityInheritance": 1416
+    },
+    "Beam": {
+      "Brightness": 360,
+      "LightEmission": 372,
+      "LightInfluence": 376,
+      "Texture": 296,
+      "TextureLength": 388,
+      "TextureSpeed": 396,
+      "ZOffset": 408,
+      "Attachment0": 328,
+      "Attachment1": 344,
+      "CurveSize0": 364,
+      "CurveSize1": 368,
+      "Width0": 400,
+      "Width1": 404
+    },
+    "Player": {
+      "LocalPlayer": 280,
+      "UserId": 184,
+      "DisplayName": 288,
+      "HealthDisplayDistance": 960,
+      "NameDisplayDistance": 976,
+      "ModelInstance": 704,
+      "Team": 768,
+      "TeamColor": 984,
+      "LocaleId": 0,
+      "AccountAge": 900,
+      "MinZoomDistance": 916,
+      "MaxZoomDistance": 912,
+      "CameraMode": 920,
+      "Mouse": 4912
+    },
+    "Team": {
+      "BrickColor": 160
+    },
+    "Humanoid": {
+      "Health": 388,
+      "MaxHealth": 416,
+      "Walkspeed": 456,
+      "WalkspeedCheck": 924,
+      "JumpPower": 412,
+      "JumpHeight": 408,
+      "HipHeight": 0,
+      "MaxSlopeAngle": 420,
+      "SeatPart": 240,
+      "HumanoidRootPart": 1120,
+      "CameraOffset": 272,
+      "HealthDisplayDistance": 380,
+      "NameDisplayDistance": 424,
+      "DisplayDistanceType": 372,
+      "HealthDisplayType": 384,
+      "NameOcclusion": 428,
+      "DisplayName": 160,
+      "MoveDirection": 308,
+      "RigType": 440,
+      "Jump": 468,
+      "Sit": 470,
+      "PlatformStand": 469,
+      "UseJumpPower": 473,
+      "AutomaticScalingEnabled": 462,
+      "BreakJointsOnDeath": 464,
+      "EvaluateStateMachine": 465,
+      "RequiresNeck": 470,
+      "AutoJumpEnabled": 460,
+      "AutoRotate": 461,
+      "IsWalking": 2622,
+      "MoveToPoint": 344,
+      "MoveToPart": 256,
+      "WalkTimer": 0,
+      "HumanoidState": 2216,
+      "HumanoidStateID": 32,
+      "FloorMaterial": 376,
+      "TargetPoint": 320,
+      "PlatformStatePointer": 2475126878
+    },
+    "Seat": {
+      "Occupant": 512
+    },
+    "VehicleSeat": {
+      "MaxSpeed": 528,
+      "SteerFloat": 532,
+      "ThrottleFloat": 536,
+      "Torque": 540,
+      "TurnSpeed": 544
+    },
+    "StatsItem": {
+      "Value": 152
+    },
+    "Tool": {
+      "Tooltip": 1112,
+      "TextureId": 848,
+      "Grip": 1180,
+      "Enabled": 1193,
+      "CanBeDropped": 1192,
+      "ManualActivationOnly": 1194,
+      "RequiresHandle": 149
+    },
+    "Clothing": {
+      "Template": 232,
+      "Color3": 264
+    },
+    "CharacterMesh": {
+      "BaseTextureId": 176,
+      "OverlayTextureId": 272,
+      "MeshId": 224,
+      "BodyPart": 304
+    },
+    "Camera": {
+      "Position": 0,
+      "Rotation": 0,
+      "CameraSubject": 176,
+      "FieldOfView": 296,
+      "ImagePlaneDepth": 724,
+      "CameraType": 288,
+      "Viewport": 644,
+      "ViewportSize": 708
+    },
+    "BasePart": {
+      "Primitive": 376,
+      "Transparency": 280,
+      "Color3": 284,
+      "Shape": 448,
+      "Massless": 290,
+      "CastShadow": 288,
+      "Locked": 289,
+      "Reflectance": 244
+    },
+    "Primitive": {
+      "Position": 212,
+      "Validate": 6,
+      "Owner": 544,
+      "Size": 452,
+      "Rotation": 176,
+      "Flags": 446,
+      "Material": 598,
+      "AssemblyLinearVelocity": 224,
+      "AssemblyAngularVelocity": 236
+    },
+    "PrimitiveFlags": {
+      "Anchored": 2,
+      "CanCollide": 8,
+      "CanTouch": 16,
+      "CanQuery": 32
+    },
+    "MeshPart": {
+      "MeshId": 784,
+      "Texture": 832,
+      "MeshSize": 520
+    },
+    "Model": {
+      "PrimaryPart": 584,
+      "Scale": 308
+    },
+    "SpecialMesh": {
+      "Scale": 172,
+      "MeshId": 224
+    },
+    "Attachment": {
+      "Position": 172
+    },
+    "JointInstance": {
+      "Part0": 256,
+      "Part1": 272
+    },
+    "WeldConstraint": {
+      "Part0": 160,
+      "Part1": 176
+    },
+    "UnionOperation": {
+      "AssetId": 784
+    },
+    "PlayerMouse": {
+      "Workspace": 312,
+      "Icon": 176
+    },
+    "GuiObject": {
+      "ScreenGui_Enabled": 0,
+      "Position": 680,
+      "Size": 712,
+      "Visible": 1837,
+      "Image": 1648,
+      "Text": 2608,
+      "RichText": 1992,
+      "BackgroundColor3": 728,
+      "BorderColor3": 740,
+      "TextColor3": 2784,
+      "LayoutOrder": 788,
+      "ZIndex": 828,
+      "BackgroundTransparency": 740,
+      "Rotation": 208
+    },
+    "GuiBase2D": {
+      "AbsoluteSize": 0,
+      "AbsolutePosition": 244,
+      "AbsoluteRotation": 208
+    },
+    "UserInputService": {
+      "WindowInputState": 648
+    },
+    "WindowInputState": {
+      "CurrentTextBox": 72,
+      "CapsLock": 64
+    },
+    "Textures": {
+      "Decal_Texture": 456,
+      "Texture_Texture": 456
+    },
+    "Lighting": {
+      "ClockTime": 176,
+      "Brightness": 256,
+      "EnvironmentDiffuseScale": 260,
+      "EnvironmentSpecularScale": 264,
+      "FogStart": 280,
+      "FogEnd": 276,
+      "FogColor": 220,
+      "Ambient": 184,
+      "OutdoorAmbient": 232,
+      "ColorShift_Bottom": 196,
+      "ColorShift_Top": 208,
+      "ExposureCompensation": 268,
+      "GeographicLatitude": 284,
+      "LightColor": 332,
+      "GradientTop": 320,
+      "LightDirection": 344,
+      "GradientBottom": 384,
+      "GlobalShadows": 306,
+      "MoonPosition": 372,
+      "SunPosition": 360,
+      "Source": 356,
+      "Sky": 440
+    },
+    "Sky": {
+      "SkyboxBk": 224,
+      "SkyboxDn": 272,
+      "SkyboxFt": 320,
+      "SkyboxLf": 368,
+      "SkyboxRt": 416,
+      "SkyboxUp": 464,
+      "SunAngularSize": 548,
+      "MoonAngularSize": 556,
+      "SunTextureId": 512,
+      "MoonTextureId": 176,
+      "SkyboxOrientation": 544,
+      "StarCount": 560
+    },
+    "Atmosphere": {
+      "Density": 184,
+      "Offset": 196,
+      "Color": 160,
+      "Decay": 172,
+      "Glare": 188,
+      "Haze": 192
+    },
+    "BloomEffect": {
+      "Intensity": 160,
+      "Size": 164,
+      "Threshold": 168,
+      "Enabled": 152
+    },
+    "DepthOfFieldEffect": {
+      "FocusDistance": 164,
+      "FarIntensity": 160,
+      "NearIntensity": 172,
+      "InFocusRadius": 168,
+      "Enabled": 152
+    },
+    "SunRaysEffect": {
+      "Intensity": 160,
+      "Spread": 164,
+      "Enabled": 152
+    },
+    "ColorCorrectionEffect": {
+      "Brightness": 220,
+      "Contrast": 228,
+      "TintColor": 208,
+      "Enabled": 152
+    },
+    "ColorGradingEffect": {
+      "TonemapperPreset": 160,
+      "Enabled": 152
+    },
+    "BlurEffect": {
+      "Size": 160,
+      "Enabled": 152
+    },
+    "ProximityPrompt": {
+      "ActionText": 152,
+      "ObjectText": 184,
+      "HoldDuration": 264,
+      "MaxActivationDistance": 272,
+      "KeyCode": 268,
+      "GamepadKeyCode": 260,
+      "Enabled": 286,
+      "RequiresLineOfSight": 287
+    },
+    "ClickDetector": {
+      "MaxActivationDistance": 208,
+      "MouseIcon": 176
+    },
+    "DragDetector": {
+      "ReferenceInstance": 440,
+      "MaxActivationDistance": 208,
+      "MaxDragAngle": 624,
+      "MaxDragTranslation": 564,
+      "MinDragAngle": 636,
+      "MinDragTranslation": 576,
+      "ActivatedCursorIcon": 392,
+      "CursorIcon": 176,
+      "MaxForce": 628,
+      "MaxTorque": 632,
+      "Responsiveness": 648
+    },
+    "AnimationTrack": {
+      "Animation": 160,
+      "Animator": 248,
+      "Speed": 188,
+      "TimePosition": 192,
+      "Looped": 205,
+      "IsPlaying": 2632
+    },
+    "Animator": {
+      "ActiveAnimations": 2336
+    },
+    "LocalScript": {
+      "GUID": 184,
+      "Hash": 392,
+      "ByteCode": 0
+    },
+    "ByteCode": {
+      "Size": 40,
+      "Pointer": 24
+    },
+    "Script": {
+      "GUID": 184,
+      "Hash": 392,
+      "ByteCode": 0
+    },
+    "MeshContentProvider": {
+      "LRUHolder": 192
+    },
+    "LRUHolder": {
+      "MemEnforcedLRUCache": 32
+    },
+    "MemEnforcedLRUCache": {
+      "Head": 8
+    },
+    "LRUNode": {
+      "Next": 0,
+      "AssetID": 16,
+      "CachedItem": 56
+    },
+    "CachedItem": {
+      "FileMeshData": 40
+    },
+    "FileMeshData": {
+      "AABBMin": 384,
+      "AABBMax": 396,
+      "Vertices": 0,
+      "VerticesEnd": 8,
+      "Faces": 48,
+      "FacesEnd": 56
+    }
+  }
+}
